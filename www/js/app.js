@@ -1,6 +1,6 @@
 import { SERVICES, CTCSS, AIR_TO_AIR, fmt, service, tone } from './data.js';
 
-const VERSION = '2.3.1';
+const VERSION = '2.4.0';
 const $ = (s) => document.querySelector(s);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -50,6 +50,28 @@ const el = (tag, cls, text) => {
   if (text !== undefined) e.textContent = text;
   return e;
 };
+
+// ---------- Bewertung im Play Store (nur in der Android-App, über die Werft) ----------
+// Gefragt wird nur nach einem positiven Moment (Großanzeige benutzt, Kanal geteilt), ab 3 solchen Momenten oder ab dem
+// 3. Nutzungstag, danach frühestens nach 60 Tagen wieder. Ohne Vorfrage und ohne Belohnung (Google-Regeln).
+// Ob Google den Dialog wirklich zeigt, entscheidet Google (eigenes Kontingent). Im Browser passiert nichts.
+const review = {
+  get state() { return { days: 0, lastDay: '', moments: 0, askedAt: 0, ...store.get('review', {}) }; },
+  countDay() {
+    const s = review.state, today = new Date().toISOString().slice(0, 10);
+    if (s.lastDay !== today) store.set('review', { ...s, days: s.days + 1, lastDay: today });
+  },
+  async moment(name) {
+    if (!window.Werft?.review?.available) return;
+    const s = review.state;
+    s.moments++;
+    const due = (s.moments >= 3 || s.days >= 3) && (!s.askedAt || Date.now() - s.askedAt > 60 * 86400e3);
+    if (due) s.askedAt = Date.now();
+    store.set('review', s);
+    if (due) await window.Werft.review.request(name).catch(() => {});
+  },
+};
+review.countDay();
 
 // ---------- Gruppenkanal ----------
 function renderGroup() {
@@ -103,7 +125,7 @@ async function shareGroup() {
   // In-App-Browser (WhatsApp, Instagram, …) kennen es nicht. Dann bleibt nur die Zwischenablage.
   if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
     sharing = true;
-    try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; } finally { sharing = false; }
+    try { await navigator.share(data); review.moment('shared'); return; } catch (e) { if (e.name === 'AbortError') return; } finally { sharing = false; }
   }
   try {
     await navigator.clipboard.writeText(`${text}\n${url}`);
@@ -123,7 +145,7 @@ async function openBig() {
   $('#big').showModal();
   try { wakeLock = await navigator.wakeLock?.request('screen'); } catch { /* egal */ }
 }
-$('#big').addEventListener('close', () => { wakeLock?.release(); wakeLock = null; });
+$('#big').addEventListener('close', () => { wakeLock?.release(); wakeLock = null; setTimeout(() => review.moment('big-closed'), 600); });
 $('#big').addEventListener('click', (e) => { if (e.target.id === 'big' || e.target.closest('.big__inner')) $('#big').close(); });
 
 // ---------- Detail-Sheet ----------
