@@ -18,5 +18,6 @@
   },
   "promo": {
     "exclude": true
-  }
+  },
+  "account": "tobias"
 }
