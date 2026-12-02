@@ -64,7 +64,7 @@ main { max-width: 560px; margin: 0 auto; padding: 0 16px 24px; }
   max-width: 560px; margin: 0 auto;
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
 }
-.topbar__logo { border-radius: 50%; }
+.topbar__logo { border-radius: 10px; }
 .topbar h1 { margin: 0; font-size: 1.35rem; font-weight: 400; letter-spacing: .01em; flex: 1; }
 .iconbtn {
   display: grid; place-items: center;
@@ -265,7 +265,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .big__label { text-transform: uppercase; letter-spacing: .1em; font-size: clamp(1rem, 4vw, 1.6rem); opacity: .9; }
 .big__ch { font-size: min(18vw, 18dvh, 9rem); line-height: 1; }
 .big__freq { font-family: var(--num); font-size: min(9vw, 9dvh, 4.5rem); font-variant-numeric: tabular-nums; }
-.big__tone { font-size: min(6vw, 6dvh, 2.6rem); margin-bottom: min(32px, 4dvh) !important; }
+.big__tone { font-size: min(6vw, 6dvh, 2.6rem); }
 .big .btn { min-width: 160px; }
 
 .info {
