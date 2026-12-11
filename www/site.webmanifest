@@ -15,6 +15,11 @@
     "sports",
     "navigation"
   ],
+  "related_applications": [
+    { "platform": "play", "url": "https://play.google.com/store/apps/details?id=dev.wust.funkhelfer", "id": "dev.wust.funkhelfer" },
+    { "platform": "itunes", "url": "https://apps.apple.com/app/id6841909682", "id": "id6841909682" }
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "img/icons/logo-192.png",

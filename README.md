@@ -7,7 +7,7 @@
 <p align="center">Kanal und Frequenz für PMR446, LPD und Freenet, CTCSS-Töne und ein Gruppenkanal zum Teilen.<br>
 Offline-Web-App für Gleitschirmflieger, in Partnerschaft mit der <a href="https://www.flugschule-phoenix.de/">Flugschule Phönix</a>.</p>
 
-<p align="center"><a href="https://funkhelfer.de/">funkhelfer.de</a></p>
+<p align="center"><a href="https://funkhelfer.de/">funkhelfer.de</a> · <a href="https://apps.apple.com/app/id6841909682">App Store</a> · <a href="https://play.google.com/store/apps/details?id=dev.wust.funkhelfer">Google Play</a></p>
 
 ## Funktionen
 
@@ -16,7 +16,7 @@ Offline-Web-App für Gleitschirmflieger, in Partnerschaft mit der <a href="https
 - **Großanzeige** für den Startplatz, der Bildschirm bleibt dabei an
 - Suche nach Kanal, Frequenz oder Ton
 - Infos und Tipps mit Links zu [gleitschirmfunk.de](https://www.gleitschirmfunk.de/)
-- Installierbar als App, funktioniert offline, Dark Mode
+- Installierbar als Web-App oder aus dem [App Store](https://apps.apple.com/app/id6841909682) und von [Google Play](https://play.google.com/store/apps/details?id=dev.wust.funkhelfer), funktioniert offline, Dark Mode
 
 ## Entwicklung
 

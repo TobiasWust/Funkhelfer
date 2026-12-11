@@ -1,6 +1,6 @@
 import { SERVICES, CTCSS, AIR_TO_AIR, fmt, service, tone } from './data.js';
 
-const VERSION = '2.4.1';
+const VERSION = '2.4.2';
 const $ = (s) => document.querySelector(s);
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -270,6 +270,10 @@ document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('clic
   d.scrollTop = 0;
 }));
 $('#version').textContent = VERSION;
+// Store-Links nur im Browser: nicht in der App aus dem Store (Werft) und nicht in der installierten Web-App
+if (!window.Werft && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+  document.querySelectorAll('.stores').forEach((p) => { p.hidden = false; });
+}
 $('#airList').replaceChildren(...AIR_TO_AIR.map((a) => {
   const li = el('li');
   li.append(el('strong', '', `${a.mhz} MHz`), ` ${a.where}`);
