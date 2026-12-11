@@ -334,3 +334,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* ---------- Store-Links (nur im Browser) ---------- */
 .stores a { color: var(--orange); }
+.stores--badges { display: flex; justify-content: center; gap: 10px; margin: 0 0 14px !important; }
+.stores--badges[hidden] { display: none; }
+.stores--badges img { display: block; height: 40px; width: auto; }

@@ -1,5 +1,5 @@
 // Bei jeder Änderung an den Dateien die Version hochzählen, dann bekommen alle das Update.
-const CACHE = 'funkhelfer-v2.4.2';
+const CACHE = 'funkhelfer-v2.4.3';
 const ASSETS = [
   './',
   'index.html',
@@ -17,6 +17,8 @@ const ASSETS = [
   'img/icons/maskable-192.png',
   'img/icons/maskable-512.png',
   'img/icons/apple-touch-icon.png',
+  'img/badges/app-store-de.svg',
+  'img/badges/google-play-de.png',
 ];
 
 self.addEventListener('install', (event) => {
